@@ -193,7 +193,11 @@ pub fn reserve_title_spare() {
         return;
     }
     *TITLE_32BIT_SPARE.lock().unwrap_or_else(|e| e.into_inner()) = at as usize;
-    tracing::info!(mb, at = format_args!("{at:p}"), "32-bit address space kept free for the title (SIXMOON_TITLE_SPARE_32BIT_MB)");
+    tracing::info!(
+        mb,
+        at = format_args!("{at:p}"),
+        "32-bit address space kept free for the title (SIXMOON_TITLE_SPARE_32BIT_MB)"
+    );
 }
 
 fn reserve_address_space(mb: usize, lowest: usize, highest: usize) -> *mut c_void {
